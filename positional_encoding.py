@@ -14,6 +14,6 @@ class PositionalEncoding(nn.Module):
         self.register_buffer('pe',  pe.unsqueeze(0))
 
     def forward(self,x):
-        x=x+self.pe[:x.size(1), :x.size(1),:]
+        x=x+self.pe[:, :x.size(1),:]
 
         return x 
