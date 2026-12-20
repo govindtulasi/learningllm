@@ -22,28 +22,3 @@ class TransformerModel(nn.Module):
 
         return x
 
-device = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
-)
-
-model = TransformerModel(
-    vocab_size=1000,
-    d_model=64,
-    num_heads=4,
-    d_ff=256,
-    num_layers=6,
-    max_len=100
-).to(device)
-
-token_ids = torch.tensor([
-    [12, 45, 8, 91, 23],
-    [34, 56, 78, 12, 90]
-]).to(device)
-
-output = model(token_ids)
-
-print("Device:", output.device)
-print("Input shape:", token_ids.shape)
-print("Output shape:", output.shape)
-print("Embedding shape:", model.embedding(token_ids).shape)    
-
