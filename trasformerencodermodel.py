@@ -4,7 +4,7 @@ import torch.nn as nn
 from positional_encoding import PositionalEncoding
 from encoder import TransformerEncoder
 
-class TransformerModel(nn.Module):
+class TransformerEncoderModel(nn.Module):
     def __init__(self, vocab_size, d_model, num_heads, d_ff, num_layers, max_len):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, d_model)
