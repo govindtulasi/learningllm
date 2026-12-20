@@ -25,21 +25,3 @@ class MaskedMultiHeadAttention(nn.Module):
 
         return output
 
-
-device = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
-)
-
-X = torch.randn(2, 4, 8).to(device)
-
-model = MaskedMultiHeadAttention(
-    d_model=8,
-    num_heads=2
-).to(device)
-
-output = model(X)
-
-print("Input shape:", X.shape)
-print("Output shape:", output.shape)
-print("Device:", output.device)
-print (output)

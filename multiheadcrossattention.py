@@ -8,7 +8,7 @@ class MultiHeadCrossAttention(nn.Module):
 
         d_k =   d_model // num_heads
 
-        self.heads = nn.ModuleList([CrossAttention(d_model, d_k) for _ in range(num_heads)])
+        self.heads = nn.ModuleList([CrossAttention(d_model=d_model, d_k= d_k) for _ in range(num_heads)])
 
         self.OutputLayer = nn.Linear(d_model ,d_model)
 
