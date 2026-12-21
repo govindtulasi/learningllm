@@ -13,7 +13,7 @@ d_ff = 256
 num_layers = 2
 max_len = 100
 
-model = Transformer(vocab_size,d_model,num_heads,d_ff,num_layers,max_len)
+model = Transformer(vocab_size,d_model,num_heads,d_ff,num_layers,max_len).to(device)
 
 criterion = nn.CrossEntropyLoss(ignore_index=0)
 
@@ -22,17 +22,17 @@ optimizer = torch.optim.SGD(model.parameters(),lr= 0.1)
 src = torch.tensor([
     [3, 4, 5],
     [3, 4, 0]
-])
+]).to(device)
 
 tgt_input = torch.tensor([
     [1, 6, 7],
     [1, 6, 0]
-])
+]).to(device)
 
 tgt_output = torch.tensor([
     [6, 7, 2],
     [6, 2, 0]
-])
+]).to(device)
 
 model.train()
 
