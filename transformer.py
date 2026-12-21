@@ -17,9 +17,12 @@ class Transformer(nn.Module):
 
     def forward(self,src,tgt):
 
-        encoder_x = self.encoder(src)
+        src_padding_masks = (src != 0)
+        tgt_padding_masks = (tgt != 0)
 
-        output = self.decoder(tgt, encoder_x)
+        encoder_x = self.encoder(src, src_padding_mask= src_padding_masks)
+
+        output = self.decoder(tgt, encoder_x, src_padding_mask= src_padding_masks)
 
         return output
 

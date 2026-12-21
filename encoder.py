@@ -7,8 +7,8 @@ class TransformerEncoder(nn.Module):
         super().__init__()
         self.layers = nn.ModuleList([TransformerEncoderLayer(d_model, num_heads, d_ff) for _ in range(num_layers)])
 
-    def forward(self, x):
+    def forward(self, x, src_padding_mask= None):
         for layer in self.layers:
-            x = layer(x)
+            x = layer(x,src_padding_mask)
         return x
 

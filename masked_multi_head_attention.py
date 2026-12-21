@@ -15,9 +15,9 @@ class MaskedMultiHeadAttention(nn.Module):
 
         self.OutputLayer = nn.Linear(d_model, d_model)
 
-    def forward(self, x):
+    def forward(self, x, padding_masks = None):
 
-        head_outputs = [head(x) for head in self.heads]
+        head_outputs = [head(x, padding_masks) for head in self.heads]
 
         combined = torch.cat(head_outputs, dim=-1)
 

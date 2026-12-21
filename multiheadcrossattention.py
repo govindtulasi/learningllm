@@ -12,9 +12,9 @@ class MultiHeadCrossAttention(nn.Module):
 
         self.OutputLayer = nn.Linear(d_model ,d_model)
 
-    def forward (self,encoder_x,decoder_x):
+    def forward (self,encoder_x,decoder_x, src_padding_mask = None):
 
-        head_output = [head(encoder_x, decoder_x) for head in self.heads]
+        head_output = [head(encoder_x, decoder_x, src_padding_mask) for head in self.heads]
 
         combined = torch.cat(head_output, dim=-1)
 

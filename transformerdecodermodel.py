@@ -15,13 +15,15 @@ class TransformerDecoderModel(nn.Module):
 
         self.OutputLayer = nn.Linear(d_model, vocab_size)
 
-    def forward(self, token_ids, encoder_x):
+    def forward(self, token_ids, encoder_x, src_padding_mask=None):
+
+        tgt_padding_mask = (token_ids != 0)
 
         x = self.embedding(token_ids)
 
         x = self.positionalencoding(x)
 
-        x = self.decoder(x, encoder_x)
+        x = self.decoder(x, encoder_x, src_padding_mask= src_padding_mask, tgt_padding_mask=tgt_padding_mask)
 
         logits = self.OutputLayer(x)
 

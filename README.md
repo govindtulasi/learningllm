@@ -14,7 +14,7 @@ source ids -> embedding -> positional encoding -> encoder stack ---------+
 target ids -> embedding -> positional encoding -> decoder stack <--------+
                                                       |      (cross-attention)
                                                       v
-                                              linear -> logits [batch, tgt_len, vocab_size]
+                                                   linear -> logits [batch, tgt_len, vocab_size]
 ```
 
 - **Encoder layer:** multi-head self-attention, add & norm, feed-forward, add & norm

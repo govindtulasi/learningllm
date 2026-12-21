@@ -13,7 +13,7 @@ class CrossAttention(nn.Module):
         self.d_k = d_k
 
 
-    def forward(self,encoder_x,decoder_x):
+    def forward(self,encoder_x,decoder_x, src_padding_mask, return_weights= False):
 
         Q = self.query(decoder_x)
         K = self.key(encoder_x)
@@ -22,9 +22,16 @@ class CrossAttention(nn.Module):
         scores = Q @ K.transpose(-2,-1)
         scores = scores / (self.d_k**0.5)
 
+        if src_padding_mask is not None:
+            mask = src_padding_mask[:, None, :]
+            scores = scores.masked_fill(~mask, float("-inf"))
+
         attention_weights = F.softmax(scores, dim=-1)
 
         output = attention_weights @ V
+
+        if return_weights:
+            return output ,attention_weights
 
         return output
          

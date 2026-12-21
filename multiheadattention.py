@@ -10,8 +10,8 @@ class MultiHeadAttention(nn.Module):
         self.heads = nn.ModuleList([SelfAttention(d_model, self.d_k) for _ in range(num_heads)])
         self.output_layer = nn.Linear(d_model, d_model)
 
-    def forward(self, x):
-        self.head_outputs = [head(x) for head in self.heads]
-        combined = torch.cat(self.head_outputs, dim=-1)
+    def forward(self, x, padding_mask= None):
+        head_outputs = [head(x,padding_mask) for head in self.heads]
+        combined = torch.cat(head_outputs, dim=-1)
         output = self.output_layer(combined)
         return output

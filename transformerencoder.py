@@ -13,8 +13,8 @@ class TransformerEncoderLayer(nn.Module):
         self.ff = nn.Sequential(nn.Linear(d_model,d_ff),nn.ReLU(),nn.Linear(d_ff,d_model))
         self.norm2 = nn.LayerNorm(d_model)
 
-    def forward(self,x):
-        attention_output = self.attention(x)
+    def forward(self,x, src_padding_mask=None):
+        attention_output = self.attention(x,src_padding_mask)
         x = self.norm1(x + attention_output)
 
         ff_n_output = self.ff(x)

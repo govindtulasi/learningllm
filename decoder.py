@@ -19,13 +19,13 @@ class DecoderTransformerLayer(nn.Module):
 
         self.norm3 = nn.LayerNorm(d_model)
 
-    def forward(self, encoder_x, decoder_x):
+    def forward(self, encoder_x, decoder_x, src_padding_mask=None, tgt_padding_mask=None):
 
-        attention_output = self.masked_attention(decoder_x)
+        attention_output = self.masked_attention(decoder_x, tgt_padding_mask)
 
         decoder_x = self.norm1( decoder_x+ attention_output)
 
-        crossattention = self.multiheadcrossattention(encoder_x, decoder_x)
+        crossattention = self.multiheadcrossattention(encoder_x, decoder_x, src_padding_mask)
 
         decoder_x = self.norm2(decoder_x + crossattention)
 
@@ -34,6 +34,7 @@ class DecoderTransformerLayer(nn.Module):
         decoder_x = self.norm3(decoder_x + ffn_output)
 
         return decoder_x
+
 
 
 

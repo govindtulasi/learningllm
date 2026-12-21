@@ -12,13 +12,13 @@ class TransformerEncoderModel(nn.Module):
         self.pos_encoding = PositionalEncoding(d_model, max_len)
         self.enocder = TransformerEncoder(d_model, num_heads, d_ff, num_layers)
 
-    def forward(self, token_embeddings):
+    def forward(self, token_embeddings, src_padding_mask=None):
 
         x = self.embedding(token_embeddings)
 
         x = self.pos_encoding(x)
 
-        x = self.enocder(x)
+        x = self.enocder(x,src_padding_mask)
 
         return x
 
