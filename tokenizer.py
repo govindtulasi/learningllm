@@ -1,4 +1,6 @@
 import torch
+import csv
+import json
 class Tokenizer():
 
     def __init__(self):
@@ -31,6 +33,43 @@ class Tokenizer():
                 self.word_to_id[word] = index
                 self.id_to_word[index] = word
 
+    def build_vocab_from_csv(self, file_path):
+
+        all_text = []
+
+        with open(file_path, "r", encoding="utf-8") as file:
+
+            reader = csv.DictReader(file)
+            for row in reader:
+                all_text.append(row["source"])
+                all_text.append(row["target"])
+
+        combined_text = " ".join(all_text)
+
+        self.build_vocabulary(combined_text)
+
+    def save_vocab(self,file_path):
+        vocab = {
+            "word_to_id" : self.word_to_id,
+            "id_to_word" : self.id_to_word
+        }
+
+        with open(file_path, "w", encoding="utf-8") as file:
+            json.dump(vocab, file,ensure_ascii=False,indent=4)
+
+        print("Vocab saved sucsessfully")
+
+    def load_vocab(self,file_path):
+        with open(file_path, "r", encoding="utf-8") as file:
+            vocab = json.load(file)
+
+        self.word_to_id = vocab["word_to_id"]
+        self.id_to_word = {
+                int(token_id): word
+                for token_id , word in vocab["id_to_word"].items()
+        }
+        print("Vocabulary loaded successfully!")
+
     def encode(self,text):
 
         token_ids = []
@@ -55,19 +94,22 @@ class Tokenizer():
             words.append(word)
 
         return " ".join(words)
-tokenizer = Tokenizer()
+if __name__ == "__main__":
 
-training_text = """
-hello how are you
-hello how are we
-"""
+    tokenizer = Tokenizer()
 
-tokenizer.build_vocabulary(training_text)
+    tokenizer.build_vocab_from_csv("train.csv")
 
-encoded = tokenizer.encode("hello how are you")
+    tokenizer.save_vocab("vocabulary.json")
 
-decoded = tokenizer.decode(encoded)
+    new_tokenizer = Tokenizer()
 
-print("Vocabulary:", tokenizer.word_to_id)
-print("Encoded:", encoded)
-print("Decoded:", decoded)
+    new_tokenizer.load_vocab("vocabulary.json")
+
+    print("Vocabulary size:", len(new_tokenizer.word_to_id))
+
+    encoded = new_tokenizer.encode("hello how are you")
+
+    print("Encoded:", encoded)
+
+    print("Decoded:", new_tokenizer.decode(encoded))
