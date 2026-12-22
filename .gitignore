@@ -27,4 +27,5 @@ logs/
 
 # Data
 data/
-*.csv__pycache__/
+*.csv
+__pycache__/
