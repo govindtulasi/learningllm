@@ -1,7 +1,8 @@
 import torch
 import torch.nn as nn
 from transformer import Transformer
-
+from save_checkpoint import save_checkpoint
+from dataset import dataset, dataloader
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Using device:", device)
 
@@ -19,36 +20,33 @@ criterion = nn.CrossEntropyLoss(ignore_index=0)
 
 optimizer = torch.optim.SGD(model.parameters(),lr= 0.1)
 
-src = torch.tensor([
-    [3, 4, 5],
-    [3, 4, 0]
-]).to(device)
-
-tgt_input = torch.tensor([
-    [1, 6, 7],
-    [1, 6, 0]
-]).to(device)
-
-tgt_output = torch.tensor([
-    [6, 7, 2],
-    [6, 2, 0]
-]).to(device)
 
 model.train()
 
 
 for epoch in range(10):
+    total_loss = 0
 
-    optimizer.zero_grad()
+    for src,tgt_input,tgt_output in dataloader:
 
-    output = model(src, tgt_input)
+        src = src.to(device)
+        tgt_input = tgt_input.to(device)
+        tgt_output = tgt_output.to(device)
 
-    loss = criterion(output.reshape(-1,vocab_size),tgt_output.reshape(-1))
 
-    assert torch.isfinite(loss), "Loss became NaN or Inf"
+        optimizer.zero_grad()
 
-    loss.backward()
+        output = model(src, tgt_input)
 
-    optimizer.step()
+        loss = criterion(output.reshape(-1,vocab_size),tgt_output.reshape(-1))
+
+        assert torch.isfinite(loss), "Loss became NaN or Inf"
+
+        loss.backward()
+
+        optimizer.step()
+
+    save_checkpoint(model, optimizer, epoch, loss, "transformer_checkpoint.pth")
+
 
     print(f"Epoch {epoch+1}, Loss: {loss.item():.4f}")

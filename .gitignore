@@ -1,1 +1,30 @@
 __pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secrets
+.env
+
+# Model files and training output
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+runs/
+wandb/
+logs/
+
+# Data
+data/
+*.csv__pycache__/
