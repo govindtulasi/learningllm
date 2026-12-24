@@ -43,8 +43,8 @@ The masks are `bool` tensors (`True` = real token). Blocked scores are set to `-
 - [x] Data pipeline: vocab with PAD/BOS/EOS, shifted targets, Dataset, DataLoader, padding collate
 - [x] Padding masks in all attention layers, `ignore_index=PAD` in the loss
 - [x] Pad-invariance test (same sentence with extra pads must give the same output)
-- [ ] Training: overfit test on the toy dataset (loss should fall towards 0)
-- [ ] Greedy generation (feed `<BOS>`, pick one token at a time until `<EOS>`)
+- [x] Training: overfit test on the toy dataset (loss should fall towards 0)
+- [x] Greedy generation (feed `<BOS>`, pick one token at a time until `<EOS>`)
 - [ ] Bigger dataset, dropout
 - [ ] NumPy rewrite
 
